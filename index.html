@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick N Go Deli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, warm neighborhood deli on Newark Ave, bilingual, quick
+   IDEA: the deli counter menu board, plus an office catering order desk
+   PICTURE: the storefront itself, with the gym across the lot
+   COLOUR and TYPE: logo red field, mustard yellow accent, dark board; Anton signage + Archivo
+   LAYOUT: red hero, strip, menu board, post-gym, catering builder + checkout, owner preview of the catering agent, visit, footer */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#140f0c);--ink:light-dark(#1d1410,#f6ede2);--soft:light-dark(#6b5a4e,#bfae9f);--card:light-dark(#ffffff,#211913);--line:light-dark(#eadfce,#3a2d24);--red:#d7261e;--red2:#b81d16;--yel:#ffc72c;--board:#1d1410}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(32px,6vw,48px)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.b-yel{background:var(--yel);color:var(--board)}
+.b-line{border-color:#fff;color:#fff;background:transparent}
+.b-red{background:var(--red);color:#fff}
+.b-dark{background:var(--board);color:#fff}
+.top{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(5vw,16px);box-shadow:0 2px 0 var(--red2)}
+.mark{font-family:Anton,Impact,sans-serif;font-size:24px;font-style:italic;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.mark span{color:var(--yel)}
+.nav{display:flex;gap:16px;font-weight:800;font-size:15px}
+.nav a{text-decoration:none}
+.tright{display:flex;gap:8px;align-items:center}
+.lang{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);border-radius:999px;min-height:44px;padding:0 14px;font:800 14px Archivo,sans-serif;cursor:pointer}
+.top .btn{min-height:44px;padding:0 16px;font-size:15px}
+.hero{background:var(--red);color:#fff}
+.hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(42px,7vw,76px)}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero p{font-size:17px;max-width:34em;margin:14px 0 22px;color:#ffe9e6}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.open{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.18);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;margin-bottom:16px}
+.dot{width:10px;height:10px;border-radius:50%;background:#7dff9a}
+.photo{margin:0;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.3);background:#000}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.photo figcaption{font-size:13px;padding:8px 12px;background:rgba(0,0,0,.75);color:#eee}
+.strip{background:var(--yel);color:var(--board);padding:14px max(5vw,16px)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;font-weight:800;font-size:15px;text-align:center}
+.boardb{background:var(--board);color:#f6ede2}
+.boardb h2{color:var(--yel)}
+.sub{color:var(--soft);max-width:44em;margin:8px 0 24px}
+.boardb .sub{color:#bfae9f}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.item{display:flex;align-items:baseline;gap:10px;padding:16px 0;border-bottom:1px dashed #4a3a2e}
+.item h3{font-size:22px;color:#fff}
+.item p{margin:4px 0 0;color:#bfae9f;font-size:15px}
+.item .lead{flex:1;display:block}
+.price{font-family:Anton,Impact,sans-serif;font-size:22px;color:var(--yel);white-space:nowrap}
+.tag{display:inline-block;background:var(--red);color:#fff;font:800 12px Archivo,sans-serif;border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+.boardb .btn{margin-top:26px}
+.gym{background:var(--yel);color:var(--board)}
+.gym .sub{color:#4a3a2e}
+.ggrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:24px}
+.gmenu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 22px}
+.gi{background:#fff;border-radius:16px;padding:18px;color:var(--board)}
+.gi h3{font-size:22px}
+.gi p{margin:6px 0 0;color:#6b5a4e;font-size:15px}
+.gsteps{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px;padding:0;list-style:none}
+.gsteps li{background:var(--board);color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px}
+.hero{background:var(--red);color:#fff;padding:0}
+.banner{margin:0;background:#0d0d0d}
+.banner img{display:block;width:100%;height:auto;max-height:78vh;object-fit:cover;object-position:center}
+.hbar{padding-top:clamp(20px,3vw,36px);padding-bottom:clamp(20px,3vw,36px)}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+.hrow h1{font-size:clamp(34px,4.6vw,56px);max-width:16em}
+.hrow h1 em{font-style:normal;color:var(--yel)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0;font-weight:600;color:#ffe9e6}
+.mhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.tabs{display:flex;gap:6px;background:#2c211a;border-radius:999px;padding:5px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:#f6ede2;font:800 15px Archivo,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--yel);color:var(--board)}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:18px}
+footer b{color:#fff;font-size:16px}footer p{margin:6px 0}footer a{color:var(--yel);font-weight:800}
+footer .mark span{color:var(--yel)}
+@media(max-width:700px){.fgrid{grid-template-columns:minmax(0,1fr)}.tabs{width:100%}.tabs button{flex:1;padding:0 8px}}
+/* catering */
+.cat{background:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:18px 0 28px}
+.step{border-top:4px solid var(--red);padding-top:12px}.step b{display:block;font-size:18px;margin-bottom:4px}.step p{margin:0;color:var(--soft)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px;margin-top:12px}
+input,select,textarea{font:16px Archivo,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600;margin-top:12px}.chk input{width:22px;min-height:22px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.seg button{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 15px Archivo,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.total{font-family:Anton,Impact,sans-serif;font-size:clamp(40px,6vw,56px);line-height:1;color:var(--red)}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+td.n,th.n{text-align:right;white-space:nowrap}
+.small{font-size:13px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.pay{display:none;margin-top:16px;border:2px dashed var(--red);border-radius:14px;padding:16px}
+.pay.on{display:block}
+.pay h3{font-size:24px}
+.demo{display:none;margin-top:12px;background:#e9f9ee;color:#14532d;border-radius:12px;padding:12px;font-weight:600}
+.demo.on{display:block}
+.hcs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.hcs button{min-width:64px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 18px Archivo,sans-serif;cursor:pointer}
+.hcs button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:var(--board)}
+.trays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.tray{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.tray h3{font-size:24px;color:var(--red)}.tray p{margin:0;color:var(--soft);flex:1}
+.trow{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.tq{font-weight:600;font-size:14px}.price2{font-family:Anton,Impact,sans-serif;font-size:26px;white-space:nowrap}
+@media(max-width:900px){.trays{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 15px Archivo,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:var(--board)}
+.xpay{display:grid;gap:10px;margin:16px 0 8px}
+.xpay button{min-height:52px;border-radius:12px;font:700 19px -apple-system,Archivo,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;border:0;width:100%}
+.pay-apple{background:#000;color:#fff}
+.pay-g{background:#fff;color:#3c4043;border:1px solid #dadce0!important}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sheet{position:relative;background:var(--card);color:var(--ink);width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:26px 20px calc(22px + env(safe-area-inset-bottom));display:grid;gap:12px;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:22px}}
+.sheet h3{font-size:28px}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:24px;cursor:pointer}
+.demo-tag{justify-self:start;background:var(--yel);color:var(--board);font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px}
+.wl{display:grid;border:1px solid var(--line);border-radius:14px}
+.wl div{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.wl div:last-child{border-bottom:0}.wl span{color:var(--soft)}.wl b{text-align:right}
+.wide{width:100%}
+.link{background:none;border:0;color:var(--red);font:800 15px Archivo,sans-serif;min-height:44px;cursor:pointer;text-decoration:underline}
+.qopts{display:grid;gap:8px}
+.qopts button{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 16px Archivo,sans-serif;text-align:left;padding:0 16px;cursor:pointer}
+.qopts button:hover{border-color:var(--yel)}
+.spin{width:56px;height:56px;border-radius:50%;border:6px solid var(--line);border-top-color:var(--red);justify-self:center;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.okc{justify-self:center;width:64px;height:64px;border-radius:50%;background:#1f9d55;color:#fff;font-size:36px;display:grid;place-items:center}
+.inv{background:none;border:2px dashed var(--line)!important;color:var(--ink)!important;font:800 16px Archivo,sans-serif!important}
+.sheet.ap,.sheet.gp{background:#f2f2f7;color:#000;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Archivo,sans-serif}
+.sheet.gp{background:#fff;font-family:Roboto,Archivo,sans-serif}
+.sheet.ap .x,.sheet.gp .x{display:none}
+.ap-head,.gp-head,.sc-head{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:600}
+.sc-head{font-size:15px;color:var(--soft)}
+.ap-logo{display:inline-flex;align-items:center;gap:2px;font-size:24px;font-weight:600}
+.ap-cancel{background:none;border:0;color:#007aff;font:500 17px -apple-system,Archivo,sans-serif;min-height:44px;cursor:pointer}
+.gp-head .ap-cancel{color:#1a73e8}
+.ap-rows{background:#fff;border-radius:12px;display:grid}
+.sheet.gp .ap-rows{border:1px solid #dadce0}
+.ap-rows div{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid #e5e5ea;font-size:16px}
+.ap-rows div:last-child{border-bottom:0}
+.ap-k{width:72px;color:#8e8e93;font-size:14px;flex:none}.ap-v{flex:1;display:flex;align-items:center;gap:8px}.chev{color:#c7c7cc;font-size:22px}
+.cardic{display:inline-block;width:34px;height:22px;border-radius:4px;background:linear-gradient(135deg,#1a1f71,#3b4bd8)}
+.ap-pay{display:grid;justify-items:center;gap:2px;padding:6px 0}
+.ap-pay span{color:#8e8e93;font-size:14px}.ap-pay b{font-size:34px;font-weight:600}.ap-pay small{color:#8e8e93}
+.ap-side{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:0;border-radius:12px;background:#fff;color:#000;font:600 16px -apple-system,Archivo,sans-serif;cursor:pointer}
+.sidebtn{width:6px;height:34px;border-radius:3px;background:#007aff;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.fid{justify-self:center;width:96px;height:96px;display:grid;place-items:center;animation:pulse 1s ease-in-out infinite}
+.fid.ok{animation:none;border-radius:50%;background:#007aff;color:#fff;font-size:48px;width:84px;height:84px}
+.gp-btn{min-height:52px;border:0;border-radius:999px;background:#1a73e8;color:#fff;font:600 17px Roboto,Archivo,sans-serif;cursor:pointer}
+.two-up{grid-template-columns:1fr 1fr}
+.qopts button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:var(--board)}
+@media(prefers-reduced-motion:reduce){.sidebtn,.fid{animation:none}}
+[hidden]{display:none!important}
+.ap-side,.gp-btn{width:100%}
+footer .fgrid{display:grid}
+/* agent */
+.agent{background:#0f0a08;color:#f6ede2}
+.agent h2{color:#fff}.agent .sub{color:#bfae9f}
+.pill{display:inline-block;background:var(--yel);color:var(--board);font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:start}
+.apanel{background:#1d1410;border:1px solid #3a2d24;border-radius:18px;padding:22px}
+.apanel h3{font-size:24px;color:var(--yel)}
+.agent label{color:#f6ede2}
+.agent input,.agent select{background:#140f0c;border-color:#3a2d24;color:#f6ede2}
+.tchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tchips button{min-height:44px;border-radius:999px;border:2px solid #4a3a2e;background:transparent;color:#f6ede2;font:600 14px Archivo,sans-serif;padding:0 14px;cursor:pointer}
+.tchips button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:var(--board)}
+.log{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;min-height:120px}
+.log li{background:#140f0c;border-left:4px solid var(--yel);border-radius:8px;padding:10px 12px;font-size:15px;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.log li{animation:none}}
+.mail{background:#fff;color:#1d1410;border-radius:14px;padding:16px;margin-top:14px;font-size:15px;white-space:pre-wrap;display:none}
+.mail.on{display:block}
+.calc{display:grid;gap:4px}
+.calc label{display:flex;justify-content:space-between;gap:10px}
+.calc output{font-weight:800;color:var(--yel);white-space:nowrap}
+input[type=range]{min-height:44px;padding:0;accent-color:var(--yel);background:transparent;border:0}
+.proj{font-family:Anton,Impact,sans-serif;font-size:clamp(40px,6vw,60px);color:var(--yel);line-height:1;margin-top:10px}
+.partner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.partner div{background:#1d1410;border-radius:16px;padding:18px}
+.partner b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;color:#fff;margin-bottom:6px}
+.partner p{margin:0;color:#bfae9f}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.vgrid .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.vgrid h3{font-size:22px}
+.vgrid a{font-weight:800;color:var(--red)}
+footer{background:var(--board);color:#bfae9f;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer .mark{color:#fff;font-size:22px}
+.note{font-size:13px;color:#8f7d6f}
+@media(max-width:900px){.nav{display:none}.steps,.vgrid,.partner{grid-template-columns:minmax(0,1fr)}.bgrid,.agrid,.ggrid2{grid-template-columns:minmax(0,1fr)}.gmenu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hgrid{grid-template-columns:minmax(0,1fr)}.hgrid .photo{order:-1}.menu,.gmenu,.two{grid-template-columns:minmax(0,1fr)}.top .ord{display:none}.mark{font-size:21px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#home">QUICK <span>N</span> GO</a>
+  <nav class="nav"><a href="#menu" data-en="Menu" data-es="Menú">Menu</a><a href="#catering" data-en="Catering" data-es="Catering">Catering</a><a href="#visit" data-en="Visit" data-es="Visítanos">Visit</a></nav>
+  <div class="tright">
+    <button class="lang" id="lang" aria-label="Cambiar a español">ES</button>
+    <a class="btn b-yel ord" href="https://www.clover.com/online-ordering/quick-n-go-elizabeth" data-en="Order online" data-es="Ordena aquí">Order online</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <figure class="banner"><img src="store-gym.jpg" alt="Quick N Go Deli across the lot from the gym: your post-gym one-stop shop"></figure>
+  <div class="band hbar">
+    <div class="wrap hrow">
+      <div>
+        <h1 data-en="Breakfast, deli and post-gym fuel. <em>Order ahead, skip the line.</em>" data-es="Desayuno, deli y comida post-gym. <em>Ordena antes, sin hacer fila.</em>">Breakfast, deli and post-gym fuel. <em>Order ahead, skip the line.</em></h1>
+        <p class="facts"><span>655 Newark Ave, Elizabeth</span><span>(908) 344-6660</span><span data-en="Boar's Head deli meats" data-es="Fiambres Boar's Head">Boar's Head deli meats</span></p>
+      </div>
+      <div class="cta">
+        <a class="btn b-yel" href="https://www.clover.com/online-ordering/quick-n-go-elizabeth" data-en="Order online" data-es="Ordena aquí">Order online</a>
+        <a class="btn b-line" href="#catering" data-en="Plan catering" data-es="Planea un catering">Plan catering</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band boardb" id="menu">
+  <div class="wrap">
+    <div class="mhead">
+      <h2 data-en="On the menu" data-es="En el menú">On the menu</h2>
+      <div class="tabs" role="tablist" id="tabs">
+        <button type="button" role="tab" data-t="B" aria-selected="true" data-en="Breakfast" data-es="Desayuno">Breakfast</button>
+        <button type="button" role="tab" data-t="L" aria-selected="false" data-en="Lunch" data-es="Almuerzo">Lunch</button>
+        <button type="button" role="tab" data-t="G" aria-selected="false" data-en="Post-gym" data-es="Post-gym">Post-gym</button>
+      </div>
+    </div>
+    <p class="sub" id="tabNote"></p>
+    <div class="menu" id="items"></div>
+    <a class="btn b-yel" href="https://www.clover.com/online-ordering/quick-n-go-elizabeth" data-en="See the full menu and order" data-es="Ver el menú completo y ordenar">See the full menu and order</a>
+  </div>
+</section>
+
+<section class="band cat" id="catering">
+  <div class="wrap">
+    <h2 data-en="Catering trays for the office, campus or crew" data-es="Bandejas de catering para la oficina, el campus o el equipo">Catering trays for the office, campus or crew</h2>
+    <p class="sub" data-en="Pick your headcount, add the trays you want, and pay online. We'll have it ready." data-es="Elige cuántas personas, agrega las bandejas y paga en línea. La tendremos lista.">Pick your headcount, add the trays you want, and pay online. We'll have it ready.</p>
+    <div class="panel">
+      <div class="small" style="font-weight:800;color:var(--ink);font-size:15px" data-en="How many people?" data-es="¿Cuántas personas?">How many people?</div>
+      <div class="hcs" id="hcs" role="group" aria-label="Headcount"></div>
+      <div class="seg" role="group" aria-label="Meal"><button type="button" id="mB" aria-pressed="true" data-en="Breakfast" data-es="Desayuno">Breakfast</button><button type="button" id="mL" aria-pressed="false" data-en="Lunch" data-es="Almuerzo">Lunch</button></div>
+    </div>
+    <div class="trays" id="trays"></div>
+    <div class="bgrid" style="margin-top:22px">
+      <div class="panel">
+        <h3 style="font-size:26px">When do you need it?</h3>
+        <div class="chips" id="cWhen" role="group" aria-label="When"></div>
+        <h3 style="font-size:26px;margin-top:18px">Pickup or delivery?</h3>
+        <div class="chips" id="cHow" role="group" aria-label="Pickup or delivery"></div>
+        <h3 style="font-size:26px;margin-top:18px">What organization are you with?</h3>
+        <div class="chips" id="cOrg" role="group" aria-label="Organization"></div>
+        <label for="orgT" id="orgL" hidden>Type your organization<input id="orgT" autocomplete="organization"></label>
+        <h3 style="font-size:26px;margin-top:18px">How much to pay now?</h3>
+        <p class="small" style="margin:4px 0 0">A 50% deposit is required to place a catering order.</p>
+        <div class="chips" id="cAmt" role="group" aria-label="Payment amount"></div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <h3 style="font-size:26px">Your order</h3>
+        <table><tbody id="lines"></tbody></table>
+        <div class="small" style="margin-top:12px" id="dueLbl">Due now</div>
+        <div class="total" id="tot">$0</div>
+        <div class="small" id="meta"></div>
+        <div class="xpay">
+          <button type="button" class="pay-apple" data-w="Apple Pay" aria-label="Pay with Apple Pay"><svg viewBox="0 0 17 20" width="17" height="20" aria-hidden="true"><path fill="#fff" d="M14 10.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8C4.500 5.400 3 6.300 2.200 7.700c-1.700 2.900-.4 7.200 1.200 9.500.8 1.100 1.700 2.400 2.900 2.400 1.200-.1 1.600-.8 3-.8s1.800.8 3 .7c1.300 0 2.100-1.100 2.800-2.300.9-1.300 1.300-2.600 1.300-2.600-.1 0-2.400-.9-2.400-4zM11.700 3.800c.6-.8 1.100-1.900 1-3-.9 0-2.100.6-2.700 1.400-.6.700-1.100 1.800-1 2.900 1 .1 2.100-.5 2.700-1.300z"/></svg>Pay</button>
+          <button type="button" class="pay-g" data-w="Google Pay"><b style="color:#4285f4">G</b> Pay</button>
+          <button type="button" class="btn b-red" data-w="card">Pay by card</button>
+          <button type="button" class="inv" data-w="invoice">Get an invoice sent to you instead</button>
+        </div>
+        <p class="small">One tap with Apple Pay or Google Pay. Ordering for an office? Get an invoice instead.</p>
+        <div class="pay" id="pay">
+          <div id="sum" style="font-size:15px;font-weight:600"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><button type="button" class="x" id="shX" aria-label="Close">×</button><div id="shB"></div></div></div>
+
+<footer id="visit">
+  <div class="wrap fgrid">
+    <div><div class="mark">QUICK <span>N</span> GO</div><p>655 Newark Ave, Unit A<br>Elizabeth, NJ 07208</p><a href="https://www.google.com/maps/search/?api=1&query=655+Newark+Ave+Elizabeth+NJ+07208" data-en="Get directions" data-es="Cómo llegar">Get directions</a></div>
+    <div><b data-en="Hours" data-es="Horario">Hours</b><p data-en="Open from 6 AM on weekdays. Full hours on the order page." data-es="Abierto desde las 6 AM entre semana. Horario completo en la página de órdenes.">Open from 6 AM on weekdays. Full hours on the order page.</p></div>
+    <div><b data-en="Call" data-es="Llama">Call</b><p><a href="tel:+19083446660">(908) 344-6660</a></p><p data-en="Call ahead for big orders." data-es="Llama antes para órdenes grandes.">Call ahead for big orders.</p></div>
+  </div>
+  <div class="wrap note" data-en="Website mockup by SlateSwipe. Image is a concept rendering. Hours, prices and menu to be confirmed with the store." data-es="Maqueta de sitio web por SlateSwipe. La imagen es conceptual. Horario, precios y menú por confirmar con la tienda.">Website mockup by SlateSwipe. Image is a concept rendering. Hours, prices and menu to be confirmed with the store.</div>
+</footer>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const money0=n=>'$'+Math.round(n).toLocaleString('en-US');
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const MENU={
+    B:[
+      {n:'Jersey Stack',en:'Taylor ham, crispy bacon, egg, American cheese and home fries.',es:'Taylor ham, tocino, huevo, queso americano y home fries.',p:'$12.23',t:1},
+      {n:'Elizabeth Born',en:'Bacon, sausage, Taylor ham, egg and melted cheese.',es:'Tocino, salchicha, Taylor ham, huevo y queso.',p:'$12.23',t:1},
+      {n:'Egg & Cheese',en:'On your choice of bread. Add any meat.',es:'En el pan que prefieras. Agrega carne.',p:'$4.58'},
+      {n:'Bacon, Egg & Cheese',en:'The classic, on a roll, bagel or hero.',es:'El clásico, en roll, bagel o hero.'},
+      {n:'Turkey Bacon, Egg & Cheese',en:'Lighter, same flavor.',es:'Más ligero, mismo sabor.'},
+      {n:'Pancakes',en:'Three hot pancakes with syrup.',es:'Tres pancakes calientes con sirope.'}
+    ],
+    L:[
+      {n:'Philly Cheesesteak',en:'Chopped steak, onions and melted cheese on a hero.',es:'Bistec picado, cebolla y queso en pan hero.'},
+      {n:"Boar's Head Subs",en:'Sliced to order. Turkey, ham, Italian and more.',es:'Cortado al momento. Pavo, jamón, italiano y más.'},
+      {n:'Chicken Over Rice',en:'Seasoned chicken over rice.',es:'Pollo sazonado sobre arroz.'},
+      {n:'Chicken Parm Sandwich',en:'Crispy cutlet, sauce and melted cheese.',es:'Milanesa, salsa y queso derretido.'},
+      {n:'Buffalo Chicken Wrap',en:'Grilled chicken, buffalo sauce, lettuce and tomato.',es:'Pollo a la plancha, salsa buffalo, lechuga y tomate.'},
+      {n:"Chef's Salad",en:'Turkey, ham, egg and cheese over greens.',es:'Pavo, jamón, huevo y queso sobre vegetales.'}
+    ],
+    G:[
+      {n:'Protein Shakes',en:'Ready-to-drink, cold in the cooler.',es:'Listos para tomar, fríos en la nevera.',t:2},
+      {n:'Egg White Wrap',en:'Egg whites, turkey bacon and cheese.',es:'Claras, tocino de pavo y queso.'},
+      {n:'Grilled Chicken Wrap',en:'Grilled chicken, lettuce and tomato.',es:'Pollo a la plancha, lechuga y tomate.'},
+      {n:'Chicken Over Rice',en:'Big portion, high protein.',es:'Porción grande, alta en proteína.'},
+      {n:"Chef's Salad",en:'Protein over greens.',es:'Proteína sobre vegetales.'},
+      {n:'Water and Electrolytes',en:'Cold and ready by the register.',es:'Fríos junto a la caja.'}
+    ]
+  };
+  const NOTE={B:{en:'Hot off the grill from 6 AM.',es:'Calientes desde las 6 AM.'},L:{en:"Boar's Head subs and hot heroes, made to order.",es:'Subs Boar\'s Head y heroes calientes, al momento.'},G:{en:"Right across the lot from the gym. Order before you leave the locker room and it's ready when you walk over.",es:'Al cruzar el parqueo del gym. Ordena antes de salir del vestuario y estará listo cuando llegues.'}};
+  let lang='en',tab='B';
+  const renderMenu=()=>{
+    $('tabNote').textContent=NOTE[tab][lang];
+    $('items').innerHTML=MENU[tab].map(i=>`<div class="item"><span class="lead"><h3>${esc(i.n)}${i.t?`<span class="tag">${i.t===2?(lang==='en'?'New':'Nuevo'):(lang==='en'?'House special':'Especial')}</span>`:''}</h3><p>${esc(i[lang])}</p></span>${i.p?`<span class="price">${esc(i.p)}</span>`:''}</div>`).join('');
+    document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  };
+  $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;renderMenu()});
+  const setLang=l=>{
+    lang=l;document.documentElement.lang=l;
+    document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[l]});
+    const b=$('lang');b.textContent=l==='en'?'ES':'EN';
+    b.setAttribute('aria-label',l==='en'?'Cambiar a español':'Switch to English');
+    renderMenu();
+  };
+  $('lang').addEventListener('click',()=>setLang(lang==='en'?'es':'en'));
+  renderMenu();
+
+  const W=['Tomorrow AM','Tomorrow lunch','This week','Next week'],H=['Pickup','Delivery'],A=['50% deposit','Pay in full'],O=['Company or office','University','Hospital or clinic','School','Church or community','Team or gym','Other'];
+  let when=W[0],how=H[0],amt=A[0],org='';
+  /* catering trays: example trays from the Clover menu, in-store prices estimated */
+  const TR=[
+    {m:'B',n:'Breakfast Sandwich Tray',d:'Bacon, egg and cheese, turkey bacon, egg and cheese, and egg and cheese, cut in halves.',per:5.43,unit:'sandwich'},
+    {m:'B',n:'Jersey Classics Tray',d:'Jersey Stack and Elizabeth Born, Taylor ham, egg and cheese stacked high.',per:11.99,unit:'sandwich'},
+    {m:'B',n:'Home Fries Tray',d:'Golden home fries, one tray serves about 4.',per:3.99,unit:'tray',div:4},
+    {m:'L',n:"Boar's Head Sub Tray",d:'Ham and cheese, turkey and cheese, and Italian, cut and wrapped.',per:6.99,unit:'sub'},
+    {m:'L',n:'Hot Lunch Tray',d:'Philly cheesesteaks and chicken parm heroes, cut in halves.',per:9.25,unit:'hero'},
+    {m:'L',n:"Chef's Salad Tray",d:'Turkey, ham, egg and cheese over greens. One salad serves about 3.',per:11.99,unit:'salad',div:3}
+  ];
+  const HC=[10,20,25,50,75,100];
+  let hc=25,meal='B';const cart=new Map();
+  const pl=(t,q)=>q>1?(t.unit==='sandwich'?'sandwiches':t.unit+'s'):t.unit;
+  const qty=t=>t.div?Math.ceil(hc/t.div):hc;
+  const cost=t=>qty(t)*t.per;
+  const drawHC=()=>{$('hcs').innerHTML=HC.map(h=>`<button type="button" data-h="${h}" aria-pressed="${h===hc}">${h}</button>`).join('')};
+  const drawTrays=()=>{$('trays').innerHTML=TR.filter(t=>t.m===meal).map(t=>{const i=TR.indexOf(t),inn=cart.has(i);return `<div class="tray"><h3>${esc(t.n)}</h3><p>${esc(t.d)}</p><div class="trow"><span class="tq">${qty(t)} ${pl(t,qty(t))} for ${hc}</span><span class="price2">${money(cost(t))}</span></div><button type="button" class="btn ${inn?'b-dark':'b-red'}" data-i="${i}">${inn?'Added, tap to remove':'Add tray'}</button></div>`}).join('')};
+  const drawCart=()=>{
+    const sel=[...cart.keys()].map(i=>TR[i]);
+    $('lines').innerHTML=sel.length?sel.map(t=>`<tr><td>${esc(t.n)}<div class="small">${qty(t)} ${pl(t,qty(t))}</div></td><td class="n">${money(cost(t))}</td></tr>`).join(''):'<tr><td class="small">Add a tray to start your order.</td></tr>';
+    const tot=sel.reduce((s,t)=>s+cost(t),0);const full=amt==='Pay in full';$('tot').textContent=money(full?tot:tot/2);$('dueLbl').textContent=full?'Due now, estimated total':'Due now, 50% deposit';$('meta').textContent=`Estimated total ${money(tot)} before tax. The store confirms final prices.`;$('pay').classList.remove('on');return [sel,tot];
+  };
+  const all=()=>{drawHC();drawTrays();drawCart()};
+  $('hcs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hc=+b.dataset.h;all()});
+  $('trays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;cart.has(i)?cart.delete(i):cart.set(i,1);drawTrays();drawCart()});
+  const setMeal=m=>{meal=m;$('mB').setAttribute('aria-pressed',m==='B');$('mL').setAttribute('aria-pressed',m==='L');drawTrays()};
+  $('mB').addEventListener('click',()=>setMeal('B'));$('mL').addEventListener('click',()=>setMeal('L'));
+  all();
+  const chipRow=(id,opts,cur)=>{$(id).innerHTML=opts.map(o=>`<button type="button" aria-pressed="${o===cur}">${esc(o)}</button>`).join('')};
+  const drawChips=()=>{chipRow('cWhen',W,when);chipRow('cHow',H,how);chipRow('cOrg',O,org);chipRow('cAmt',A,amt);$('orgL').hidden=org!=='Other';drawCart()};
+  [['cWhen',v=>when=v],['cHow',v=>how=v],['cOrg',v=>org=v],['cAmt',v=>amt=v]].forEach(([id,f])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f(b.textContent);drawChips()}));
+  drawChips();
+  /* demo checkout flow */
+  const ov=$('ov'),shB=$('shB'),sheet=document.querySelector('.sheet');let ck={};
+  const open=()=>{ov.hidden=false;document.body.style.overflow='hidden'};
+  const close=()=>{ov.hidden=true;document.body.style.overflow='';sheet.className='sheet'};
+  const apple='<svg viewBox="0 0 17 20" width="15" height="18" aria-hidden="true"><path fill="currentColor" d="M14 10.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.4 1.2-.1 1.6-.8 3-.8s1.8.8 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6-.1 0-2.4-.9-2.4-4zM11.7 3.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>';
+  const chipsQ=(q,key,opts,tag)=>`<div class="demo-tag">${tag}</div><h3 id="shT">${q}</h3><div class="qopts">${opts.map(o=>`<button type="button" data-go="ans" data-k="${key}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  const label=()=>amt==='Pay in full'?'Order total':'50% deposit';
+  const V={
+    empty:()=>`<h3 id="shT">Add a tray first</h3><p>Pick your headcount and tap "Add tray" on at least one tray.</p><button type="button" class="btn b-red wide" data-go="toTrays">Pick trays</button>`,
+    org:()=>chipsQ('What organization are you with?','org0',O,'Step 1 of 2'),
+    orgOther:()=>`<div class="demo-tag">Step 1 of 2</div><h3 id="shT">Type your organization</h3><label for="oT0">Organization<input id="oT0" autocomplete="organization"></label><button type="button" class="btn b-red wide" data-go="orgOk">Next</button>`,
+    apple:()=>`<div class="ap-head"><span class="ap-logo">${apple}Pay</span><button type="button" class="ap-cancel" data-go="close">Cancel</button></div>
+      <div class="ap-rows"><div><span class="ap-k">Card</span><span class="ap-v"><i class="cardic"></i>Card in Wallet</span><span class="chev">›</span></div><div><span class="ap-k">Contact</span><span class="ap-v">From Wallet</span><span class="chev">›</span></div><div><span class="ap-k">For</span><span class="ap-v">${esc(ck.org)}</span></div></div>
+      <div class="ap-pay"><span>Pay Quick N Go Deli</span><b>${money(ck.due)}</b><small>${label()}</small></div>
+      <button type="button" class="ap-side" data-go="faceid"><span class="sidebtn"></span>Double-click side button to pay</button>`,
+    faceid:()=>`<div class="ap-head"><span class="ap-logo">${apple}Pay</span></div><div class="fid" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><g fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"><path d="M4 18V10a6 6 0 0 1 6-6h8M46 4h8a6 6 0 0 1 6 6v8M60 46v8a6 6 0 0 1-6 6h-8M18 60h-8a6 6 0 0 1-6-6v-8"/><path d="M22 24v4M42 24v4M32 24v12h-3M24 44q8 6 16 0"/></g></svg></div><h3 id="shT" style="text-align:center;font-family:-apple-system,Archivo,sans-serif;font-size:20px">Face ID</h3>`,
+    apDone:()=>`<div class="ap-head"><span class="ap-logo">${apple}Pay</span></div><div class="fid ok" aria-hidden="true">✓</div><h3 id="shT" style="text-align:center;font-family:-apple-system,Archivo,sans-serif;font-size:20px">Done</h3>`,
+    google:()=>`<div class="gp-head"><b><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span> Pay</b><button type="button" class="ap-cancel" data-go="close">Cancel</button></div>
+      <div class="ap-rows"><div><span class="ap-k">Pay to</span><span class="ap-v">Quick N Go Deli</span></div><div><span class="ap-k">Card</span><span class="ap-v"><i class="cardic"></i>Card on Google account</span><span class="chev">›</span></div><div><span class="ap-k">For</span><span class="ap-v">${esc(ck.org)}</span></div></div>
+      <button type="button" class="gp-btn" data-go="process">Pay ${money(ck.due)}</button>`,
+    card:()=>`<div class="sc-head"><span>🔒 Secure checkout</span><button type="button" class="ap-cancel" data-go="close">Cancel</button></div><h3 id="shT">Quick N Go Deli</h3>
+      <div class="wl"><div><span>${label()}</span><b>${money(ck.due)}</b></div><div><span>Organization</span><b>${esc(ck.org)}</b></div><div><span>${esc(how)}</span><b>${esc(when)}</b></div></div>
+      <p class="small">You'll enter your card on Clover's secure payment page. Card numbers are never typed on this site.</p>
+      <button type="button" class="btn b-red wide" data-go="process">Continue to card payment</button>`,
+    invoice:()=>`<div class="demo-tag">Invoice</div><h3 id="shT">Where should we send it?</h3><div class="qopts two-up"><button type="button" data-go="invWay" data-v="Email" aria-pressed="${ck.way==='Email'}">Email it to me</button><button type="button" data-go="invWay" data-v="Text" aria-pressed="${ck.way==='Text'}">Text it to me</button></div>${ck.way?`<label for="iv">${ck.way==='Email'?'Email':'Mobile number'}<input id="iv" type="${ck.way==='Email'?'email':'tel'}" autocomplete="${ck.way==='Email'?'email':'tel'}"></label><button type="button" class="btn b-red wide" data-go="invSend">Send invoice</button>`:''}<p class="small">The invoice has a pay link. Your order is locked in once the ${amt==='Pay in full'?'payment':'50% deposit'} is paid.</p>`,
+    process:()=>`<div class="spin" aria-hidden="true"></div><h3 id="shT" style="text-align:center">Processing...</h3>`,
+    done:()=>`<div class="okc" aria-hidden="true">✓</div><h3 id="shT" style="text-align:center">${ck.w==='invoice'?'Invoice sent':'Order confirmed'}</h3><p style="text-align:center" class="small">Order ${ck.no}</p><div class="wl">${ck.w==='invoice'?`<div><span>Sent to</span><b>${esc(ck.dest||ck.way)}</b></div><div><span>Due to lock order</span><b>${money(ck.due)}</b></div>`:`<div><span>Paid</span><b>${money(ck.due)}${amt==='Pay in full'?'':' deposit'}</b></div>`}<div><span>Organization</span><b>${esc(ck.org)}</b></div><div><span>When</span><b>${esc(when)}</b></div><div><span>How</span><b>${esc(how)}</b></div><div><span>Group</span><b>${hc} people</b></div>${ck.sel.map(x=>`<div><span>${esc(x.n)}</span><b>${qty(x)}</b></div>`).join('')}</div><p class="small">The store gets this order right away${ck.w==='invoice'?' and confirms once the invoice is paid.':' and lets you know when it\'s ready.'}</p><button type="button" class="btn b-yel wide" data-go="q2">Help us plan your next order</button><button type="button" class="link" data-go="close">Done</button>`,
+    q2:()=>chipsQ('How often does your group order food?','freq',['Every week','A few times a month','Monthly','Just special events'],'Optional'),
+    q3:()=>chipsQ('Want a standing order?','stand',['Yes, same time each week','Send me ideas first','Not now'],'Optional'),
+    thanks:()=>`<div class="okc" aria-hidden="true">✓</div><h3 id="shT" style="text-align:center">Thanks, we've got it</h3><div class="wl">${[['Organization',ck.org],['Orders',ck.freq],['Standing order',ck.stand]].filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('')}</div><p class="small">Quick N Go will follow up about your next order.</p><button type="button" class="btn b-dark wide" data-go="close">Done</button>`
+  };
+  const show=k=>{ck.step=k;sheet.className='sheet'+(k==='apple'||k==='faceid'||k==='apDone'?' ap':k==='google'?' gp':'');shB.innerHTML=V[k]();const f=shB.querySelector('input');if(f)f.focus()};
+  const start=()=>show(ck.w==='apple'?'apple':ck.w==='google'?'google':ck.w==='card'?'card':'invoice');
+  const proc=()=>{show('process');setTimeout(()=>{if(!ov.hidden)show('done')},1300)};
+  document.querySelector('.xpay').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const [sel,t]=drawCart();
+    const w={'Apple Pay':'apple','Google Pay':'google'}[b.dataset.w]||b.dataset.w;
+    ck={w,sel,due:amt==='Pay in full'?t:t/2,no:'QNG-'+(1000+Math.floor(Math.random()*9000))};
+    open();
+    if(!sel.length)return show('empty');
+    const typed=org==='Other'?$('orgT').value.trim():'';
+    ck.org=org==='Other'?typed:org;
+    if(!ck.org)return show('org');
+    start();
+  });
+  shB.addEventListener('click',e=>{
+    const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;
+    if(g==='close')return close();
+    if(g==='toTrays'){close();$('trays').scrollIntoView({behavior:'smooth',block:'start'});return}
+    if(g==='faceid'){show('faceid');setTimeout(()=>{if(!ov.hidden)show('apDone')},1100);setTimeout(()=>{if(!ov.hidden)show('done')},1900);return}
+    if(g==='process')return proc();
+    if(g==='orgOk'){const v=$('oT0').value.trim();if(!v){$('oT0').focus();return}ck.org=v;org='Other';$('orgT').value=v;drawChips();return start()}
+    if(g==='invWay'){ck.way=b.dataset.v;return show('invoice')}
+    if(g==='invSend'){const v=$('iv').value.trim();if(!v){$('iv').focus();return}ck.dest=v;return proc()}
+    if(g==='ans'){const k=b.dataset.k,v=b.dataset.v;
+      if(k==='org0'){if(v==='Other')return show('orgOther');ck.org=v;org=v;drawChips();return start()}
+      ck[k]=v;return show(k==='freq'?'q3':'thanks')}
+    show(g);
+  });
+  $('shX').addEventListener('click',close);
+  ov.addEventListener('click',e=>{if(e.target===ov)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+}
+</script>
+</body>
+</html>
